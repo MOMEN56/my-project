@@ -4,43 +4,54 @@
 
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
-**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/plan-template.md` for the execution workflow.
+**Note**: This template is filled in by the `/speckit-plan` command. See
+`.specify/templates/plan-template.md` for the execution workflow.
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+[Extract from feature spec: primary requirement + technical approach from
+research]
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
+**Language/Version**: [e.g., Dart 3.7, Flutter stable or NEEDS CLARIFICATION]
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Primary Dependencies**: [e.g., Flutter SDK, active state management package,
+API client, localization tooling or NEEDS CLARIFICATION]
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Storage**: [e.g., REST API, local cache, SQLite, shared preferences or N/A]
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Testing**: [e.g., flutter_test, bloc_test, integration_test or NEEDS
+CLARIFICATION]
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Target Platform**: [e.g., Android, iOS, web, desktop or NEEDS CLARIFICATION]
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Project Type**: [e.g., Flutter mobile app with feature-first structure or
+NEEDS CLARIFICATION]
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Performance Goals**: [e.g., smooth 60 fps interactions, fast first paint, no
+visible jank or NEEDS CLARIFICATION]
 
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**Constraints**: [e.g., no business logic in UI, localized copy, user-friendly
+errors, store-compliant permissions or NEEDS CLARIFICATION]
 
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
-
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Scale/Scope**: [e.g., single screen, shared flow, cross-feature refactor or
+NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] Layer boundaries are explicit: presentation, domain, data, and `core`
+      responsibilities stay clean.
+- [ ] User-facing copy, reusable values, and responsive sizing strategy are
+      defined and not left as ad hoc hardcoding.
+- [ ] Loading, empty, error, and success states are specified, including
+      user-friendly error messages.
+- [ ] New dependencies, permissions, background behavior, tracking, payments,
+      or other store-risky surfaces are justified and compliant.
+- [ ] Verification includes `flutter analyze` and the highest-value automated
+      or manual checks for the affected behavior.
 
 ## Project Structure
 
@@ -48,60 +59,60 @@
 
 ```text
 specs/[###-feature]/
-├── plan.md              # This file (/speckit.plan command output)
-├── research.md          # Phase 0 output (/speckit.plan command)
-├── data-model.md        # Phase 1 output (/speckit.plan command)
-├── quickstart.md        # Phase 1 output (/speckit.plan command)
-├── contracts/           # Phase 1 output (/speckit.plan command)
-└── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
+|-- plan.md
+|-- research.md
+|-- data-model.md
+|-- quickstart.md
+|-- contracts/
+`-- tasks.md
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+lib/
+|-- core/
+|   |-- constants/
+|   |-- config/
+|   |-- errors/
+|   |-- network/
+|   |-- services/
+|   |-- themes/
+|   `-- utils/
+|-- shared/
+|   |-- components/
+|   |-- dialogs/
+|   |-- sheets/
+|   |-- views/
+|   `-- widgets/
+|-- features/
+|   `-- [feature_name]/
+|       |-- presentation/
+|       |   |-- views/
+|       |   |-- widgets/
+|       |   `-- manager/
+|       |-- domain/
+|       |   |-- entities/
+|       |   |-- repos/
+|       |   `-- usecases/
+|       `-- data/
+|           |-- data_sources/
+|           |   |-- local/
+|           |   `-- remote/
+|           |-- mappers/
+|           |-- models/
+|           `-- repos/
+`-- main.dart
 
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+test/
+assets/
+android/
+ios/
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: [Document the selected feature path, list any
+intentionally skipped layers, and justify any deviation from the default
+Flutter feature structure.]
 
 ## Complexity Tracking
 
@@ -109,5 +120,5 @@ directories captured above]
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| [e.g., new dependency] | [current need] | [why existing tools are not enough] |
+| [e.g., use case layer added] | [specific problem] | [why a simpler flow would be too risky] |

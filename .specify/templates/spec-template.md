@@ -8,6 +8,31 @@
 
 **Input**: User description: "$ARGUMENTS"
 
+## Constitution Alignment *(mandatory)*
+
+### Architecture & Ownership
+
+- **Affected Layers**: [List which parts of `presentation`, `domain`, `data`,
+  `core`, or `shared` will change]
+- **Boundary Plan**: [Explain how business logic, async work, and side effects
+  stay out of widgets]
+
+### UX & Content Guardrails
+
+- **User-Facing Copy**: [List new or changed text and how it will be localized
+  or centralized]
+- **Responsive Behavior**: [Explain screen-size, spacing, and layout concerns,
+  including any shared helper reuse]
+- **UI States**: [List loading, empty, error, and success states that must be
+  handled]
+
+### Safety & Verification
+
+- **Policy / Privacy / Permissions**: [Call out permissions, tracking,
+  payments, external links, background behavior, or note N/A]
+- **Verification Plan**: [List `flutter analyze`, automated tests, and manual
+  checks that will prove the change works]
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--
@@ -29,7 +54,8 @@
 
 **Why this priority**: [Explain the value and why it has this priority level]
 
-**Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
+**Independent Test**: [Describe how this can be tested independently - e.g.,
+"Can be fully tested by [specific action] and delivers [specific value]"]
 
 **Acceptance Scenarios**:
 
@@ -70,33 +96,47 @@
 
 ### Edge Cases
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
--->
-
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+- How does the UI behave in loading, empty, error, and success states?
+- What user-facing message appears when the action fails?
+- What happens on smaller screens, larger screens, or with longer translated
+  text?
+- How does the feature react when required API fields are missing, null, or
+  incorrectly typed?
 
 ## Requirements *(mandatory)*
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right functional requirements.
--->
-
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-001**: System MUST [specific capability, e.g., "allow vendors to review
+  new orders"]
+- **FR-002**: System MUST [specific capability, e.g., "validate required input
+  before submitting changes"]
+- **FR-003**: Users MUST be able to [key interaction, e.g., "retry a failed
+  network action"]
+- **FR-004**: System MUST [data requirement, e.g., "persist or refresh data
+  from the correct source"]
+- **FR-005**: System MUST [behavior, e.g., "surface clear user-facing feedback
+  for success and failure"]
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth
+  method not specified - email/password, SSO, OAuth?]
+- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention
+  period not specified]
+
+### Quality Constraints *(mandatory)*
+
+- **QC-001**: [Define where user-facing text will live and how localization or
+  centralization will be handled]
+- **QC-002**: [Define responsive layout expectations and any shared sizing
+  helper usage]
+- **QC-003**: [Define how technical failures will be mapped to short,
+  user-friendly messages]
+- **QC-004**: [List dependency, permission, privacy, or store-compliance
+  constraints]
+- **QC-005**: [List the minimum verification needed before the work can be
+  called done]
 
 ### Key Entities *(include if feature involves data)*
 
@@ -105,27 +145,24 @@
 
 ## Success Criteria *(mandatory)*
 
-<!--
-  ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
--->
-
 ### Measurable Outcomes
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+- **SC-001**: [Measurable metric, e.g., "Vendors complete the primary flow in
+  under 2 minutes"]
+- **SC-002**: [Measurable metric, e.g., "Primary screen shows correct loading,
+  success, and failure feedback in every tested path"]
+- **SC-003**: [User metric, e.g., "90% of test users complete the flow without
+  guidance on the first attempt"]
+- **SC-004**: [Quality metric, e.g., "No new analyzer errors or critical
+  regressions are introduced"]
 
 ## Assumptions
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right assumptions based on reasonable defaults
-  chosen when the feature description did not specify certain details.
--->
-
-- [Assumption about target users, e.g., "Users have stable internet connectivity"]
-- [Assumption about scope boundaries, e.g., "Mobile support is out of scope for v1"]
-- [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
-- [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]
+- [Assumption about target users, e.g., "Users have stable internet
+  connectivity during the primary flow"]
+- [Assumption about scope boundaries, e.g., "The existing authentication flow
+  remains unchanged"]
+- [Assumption about data/environment, e.g., "The current API contract is still
+  valid"]
+- [Dependency on existing system/service, e.g., "Requires access to the
+  existing vendor orders endpoint"]
